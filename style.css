@@ -1,0 +1,59 @@
+:root {
+    --bg-main: #ffffff;
+    --sidebar-bg: #f8fafc;
+    --primary-blue: #1e40af;
+    --accent-orange: #f97316;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background-color: var(--bg-main); color: var(--text-primary); }
+
+.admin-container { display: grid; grid-template-columns: 320px 1fr; min-height: 100vh; }
+.sidebar { background-color: var(--sidebar-bg); border-right: 1px solid var(--border); padding: 30px 20px; }
+.brand h2 { color: var(--primary-blue); margin-bottom: 40px; font-weight: 700; }
+.brand span { background: var(--accent-orange); color: white; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; }
+
+.calendar-card { background: white; border: 1px solid var(--border); padding: 20px; border-radius: 12px; box-shadow: var(--shadow); }
+.cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.cal-nav button { background: none; border: none; color: var(--primary-blue); cursor: pointer; font-weight: 700; font-size: 0.7rem; }
+.cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 0.65rem; font-weight: 700; color: var(--text-secondary); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
+
+.calendar-day { 
+    aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; 
+    font-size: 0.8rem; border-radius: 6px; cursor: pointer; transition: 0.2s; position: relative;
+}
+.calendar-day:hover { background: #eff6ff; }
+.calendar-day.selected { background: var(--primary-blue); color: white; }
+.calendar-day.today { border: 1px solid var(--accent-orange); color: var(--accent-orange); font-weight: 700; }
+
+
+.has-task-dot {
+    width: 4px; height: 4px; background-color: var(--accent-orange);
+    border-radius: 50%; position: absolute; bottom: 4px;
+}
+.calendar-day.selected .has-task-dot { background-color: white; }
+
+.dashboard { padding: 40px 60px; max-width: 1100px; }
+.main-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 35px; }
+.header-left h1 { color: var(--primary-blue); font-weight: 700; }
+.filter-group { background: #f1f5f9; padding: 5px; border-radius: 8px; display: flex; }
+.filter-btn { border: none; background: none; color: var(--text-secondary); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.8rem; }
+.filter-btn.active { background: white; color: var(--primary-blue); box-shadow: var(--shadow); }
+
+.task-entry-card { background: white; border: 1px solid var(--border); padding: 20px; border-radius: 12px; display: flex; gap: 15px; margin-bottom: 30px; box-shadow: var(--shadow); }
+.input-wrapper { flex: 1; display: flex; gap: 10px; }
+#todo-input { flex: 1; border: 1px solid var(--border); padding: 12px; border-radius: 8px; outline-color: var(--primary-blue); }
+#todo-time { border: 1px solid var(--border); padding: 12px; border-radius: 8px; }
+#add-btn { background: var(--accent-orange); color: white; border: none; padding: 12px 25px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+.task-item { background: white; border: 1px solid var(--border); padding: 18px; border-radius: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+.task-item.pending { border-left: 5px solid var(--primary-blue); }
+.task-item.completed { border-left: 5px solid #10b981; opacity: 0.6; background: #f9fafb; }
+.task-info h4 { font-size: 1rem; color: var(--text-primary); }
+.task-info span { font-size: 0.75rem; color: var(--accent-orange); font-weight: 700; }
+.task-actions button { background: white; border: 1px solid var(--border); color: var(--text-secondary); padding: 5px 12px; border-radius: 6px; cursor: pointer; margin-left: 5px; font-size: 0.75rem; }
